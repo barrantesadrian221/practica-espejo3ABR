@@ -1,7 +1,7 @@
-export interface Task { 
-    id: number; 
-    titulo: string; 
-    completado: boolean; }
+export interface Tarea {
+  id: number;
+  titulo: string;
+  completada: boolean;
+}
 
-
-    export type TipoFiltro = 'todas' | 'pendientes' | 'completadas';
+export type TipoFiltro = 'todas' | 'pendientes' | 'completadas';
