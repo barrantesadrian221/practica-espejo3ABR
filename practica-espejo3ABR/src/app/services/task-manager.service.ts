@@ -9,15 +9,22 @@ export class TaskManagerService {
   private filtroActual: TipoFiltro = 'todas';
 
   getTareas(): Tarea[] {
+    let tareasFiltradas: Tarea[];
+
     switch (this.filtroActual) {
       case 'pendientes':
-        return this.tareas.filter((tarea) => !tarea.completada);
+        tareasFiltradas = this.tareas.filter((tarea) => !tarea.completada);
+        break;
       case 'completadas':
-        return this.tareas.filter((tarea) => tarea.completada);
+        tareasFiltradas = this.tareas.filter((tarea) => tarea.completada);
+        break;
       case 'todas':
       default:
-        return [...this.tareas];
+        tareasFiltradas = this.tareas;
+        break;
     }
+
+    return tareasFiltradas.map((tarea) => ({ ...tarea }));
   }
 
   agregarTarea(titulo: string): void {
@@ -32,19 +39,19 @@ export class TaskManagerService {
         ? 1
         : Math.max(...this.tareas.map((tarea) => tarea.id)) + 1;
 
-    this.tareas.push({
+    const nuevaTarea: Tarea = {
       id: siguienteId,
       titulo: tituloLimpio,
       completada: false,
-    });
+    };
+
+    this.tareas = [...this.tareas, nuevaTarea];
   }
 
   cambiarEstado(id: number): void {
-    const tarea = this.tareas.find((elemento) => elemento.id === id);
-
-    if (tarea) {
-      tarea.completada = !tarea.completada;
-    }
+    this.tareas = this.tareas.map((tarea) =>
+      tarea.id === id ? { ...tarea, completada: !tarea.completada } : tarea,
+    );
   }
 
   cambiarFiltro(filtro: TipoFiltro): void {
