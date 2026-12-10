@@ -1,1 +1,12 @@
-<p>task-form works!</p>
+<form (submit)="onSubmit($event)">
+  <label for="titulo-tarea">Nueva tarea</label>
+  <input
+    id="titulo-tarea"
+    name="titulo"
+    type="text"
+    [(ngModel)]="titulo"
+    placeholder="Escribe una tarea"
+    required
+  />
+  <button type="submit">Agregar tarea</button>
+</form>
