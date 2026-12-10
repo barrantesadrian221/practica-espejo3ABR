@@ -1,0 +1,13 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filtros button {
+  cursor: pointer;
+}
+
+.filtros button.activo {
+  font-weight: 700;
+}

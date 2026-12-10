@@ -1,1 +1,26 @@
-<p>task-filter works!</p>
+<nav class="filtros" aria-label="Filtrar tareas">
+  <button
+    type="button"
+    [class.activo]="filtroSeleccionado === 'todas'"
+    [attr.aria-pressed]="filtroSeleccionado === 'todas'"
+    (click)="seleccionarFiltro('todas')"
+  >
+    Todas
+  </button>
+  <button
+    type="button"
+    [class.activo]="filtroSeleccionado === 'pendientes'"
+    [attr.aria-pressed]="filtroSeleccionado === 'pendientes'"
+    (click)="seleccionarFiltro('pendientes')"
+  >
+    Pendientes
+  </button>
+  <button
+    type="button"
+    [class.activo]="filtroSeleccionado === 'completadas'"
+    [attr.aria-pressed]="filtroSeleccionado === 'completadas'"
+    (click)="seleccionarFiltro('completadas')"
+  >
+    Completadas
+  </button>
+</nav>
