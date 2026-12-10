@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { TipoFiltro } from '../../models/task.model';
 
 @Component({
+  standalone: true,
   imports: [],
   selector: 'app-task-filter',
   styleUrl: './task-filter.css',

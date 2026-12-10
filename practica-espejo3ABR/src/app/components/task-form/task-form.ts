@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
+  standalone: true,
   imports: [FormsModule],
   selector: 'app-task-form',
   styleUrl: './task-form.css',

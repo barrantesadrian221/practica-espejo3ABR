@@ -6,6 +6,7 @@ import { Tarea, TipoFiltro } from './models/task.model';
 import { TaskManagerService } from './services/task-manager.service';
 
 @Component({
+  standalone: true,
   imports: [
     TaskFilterComponent,
     TaskFormComponent,

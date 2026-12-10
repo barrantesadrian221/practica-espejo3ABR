@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Tarea } from '../../models/task.model';
 
 @Component({
+  standalone: true,
   imports: [],
   selector: 'app-task-item',
   styleUrl: './task-item.css',
