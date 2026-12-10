@@ -1,6 +1,6 @@
-<li [class.completada]="tarea.completada">
+<article [class.completada]="tarea.completada">
   <span>{{ tarea.titulo }}</span>
   <button type="button" (click)="notificarCambioEstado()">
     {{ tarea.completada ? 'Reabrir' : 'Completar' }}
   </button>
-</li>
+</article>

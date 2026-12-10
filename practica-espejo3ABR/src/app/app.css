@@ -1,0 +1,29 @@
+.contenedor {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 42rem);
+  margin: 3rem auto;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+app-task-form,
+app-task-filter {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.lista-tareas {
+  margin-top: 1.5rem;
+}
+
+.mensaje-vacio {
+  margin-top: 1.5rem;
+  color: #555;
+}
